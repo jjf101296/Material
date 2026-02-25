@@ -1,0 +1,170 @@
+To interact with Kubernetes we use kubectl  
+K8s Archi
+
+- Master Node or Control Panel
+Kubectl --> API Server -->scheduler (will decide to which worker node i have to launch the pod) 
+1) API Server - will understand the command acts as the front end (Rest Api)all communication happens through this.
+2) Scheduler - Assigns pods to appropriate worker node based on resources availability 
+3) kube controller manager - Control and run the task like node health, replication, etc
+4( etcd - a key value store all cluster data (configuration, state)
+
+- Worker Node
+1) kublet --> Agent runs on each node it is responsible for downloading the image
+2) Kubeproxy --> Handle network routing and load balancing on nodes
+3) Pod ---> Grouper container/ Atomic Unit 
+---------------------------------------------------------------------------------------------
+K8s Installation methods
+1) Minikube -> Local cluster (1Ec2)
+2) Kops -> Production ready self managed cluster (3 Ec2 - 1 master, 2 worker node
+3) EKS --> production ready aws managed cluster.
+4) kubeadm is a Kubernetes tool that helps bootstrap and configure a secure production-ready cluster quickly and easily.
+
+--------------------------------------------------------------------------------------------
+kops edit ig nodes-ap-south-2a --state=$KOPS_STATE_STORE --name john.k8s.local #edit the worker nodes
+kops update cluster --state=$KOPS_STATE_STORE --name john.k8s.local --yes      #update the cluster
+kops rolling-update cluster --state=$KOPS_STATE_STORE --name john.k8s.local --yes
+kops get cluster --state=$KOPS_STATE_STORE --name john.k8s.local -o yaml
+
+---------------------------------------------------------------------------------------------
+Namespaces
+Default namespaces: default,lease,public, system
+Create name new namespcae: kubectl create namespace dev
+Imperative way using CLI commands
+Declarative way: yaml # vi main.yaml # kubectl apply -f main.yaml
+kubectl get namespace - show name spaces
+
+---------------------------------------------------------------------------------------------
+Pod
+pod is wrapper layer a atomic or function unit in k8s
+kubectl get pod -n dev
+kubectl get pod --all-namespaces --- # will show all name spaces
+kubectl get pod -o wide ---- # will run on worker node can see in which worker node its running
+kubectl describe pod (podname)
+kubectl logs pod (podname) -c cont1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  namespace: dev
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 80
+  - name: jenkins
+    image: Jenkins/jenkins
+    ports:
+    - containerPort: 8080
+---------------------------------------------------------------------------------------------
+Pod lifecycle
+Pending - pod is pending until its container running
+Running - atleast one container is running in the pod
+Failed - one are more container exceed with non zero status. Succeeded - all the container in the pod deleted successfully
+unknown - when state of the pod cannot be determined 
+
+Pods (1 week short lived) => Ephemeral pod doesn't have stop or pause  
+Selector Lable => Key Value Pair
+K8s Services=> Nodeport, Cluster IP, Load Balancer
+Pod is the atomic unit of k8s
+-----------------------------------------------------------------------------------
+Replica set replica: 5 No of replica = no of pods
+Daemon set: no of nodes = no of nodes (worker node)
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: lwj-replica
+spec:
+  # modify replicas according to your case
+  replicas: 3
+  selector:
+    matchLabels:
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        tier: frontend
+    spec:
+      containers:
+      - name: con1
+        image: httpd
+---
+apiVersion: apps/v1
+kind: daemonset
+metadata:
+  name: lwj-daemon
+spec:
+  selector:
+    matchLabels:
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        tier: frontend
+    spec:
+      containers:
+      - name: conw
+        image: httpd
+---
+Deployment
+
+1) Re-create - delete every thing and create new
+2) Rolling Method / Ramp (Default) - Replace old pod with new pod
+3) Blue green pods - have two group of pods switch the traffic
+4) Canary Dep (Service Mesh) - have two group of pods and switch the traffic with incremental basic 
+---------------------------------
+pod = pod
+Replicaset = Replicaset + pod
+Deamonset = Deamonset + pod
+Deployment =Deployment+ Replicaset + pod
+kubectl scale --replicaset=4 deployment/(Name) # command to edit the 
+kubectl get deployment (name) -o yaml >(redirect) newfile.yaml (Create a yaml file from existing deployment)
+---------------------------------------------------------------
+Services
+
+Cluster IP = Cluster Ip
+Nodeport   = Nodeport + Cluster Ip
+Load Balancer = Load Balancer + Nodeport + Cluster Ip
+Node port range: 30000 - 32767
+Nodeport create cluster IP it has static IP (bcz pod ip will change once restart)
+kubectl get services
+-------------------------------------------------------------------
+Volumes
+- Emptdir -> Temporary storage
+- hostpath -> Mount to host file system (Not Recommented) 
+- persistent volumes ->
+--------------------------------------------------------------------
+Pobes: Health check
+Starup Probe -
+Liveness Probe - Restart the pod
+Readiness Probe - does not allow the traffic
+ Introduction
+
+2. What are your day-to-day responsibilities in your current/previous role
+
+3. Walked me through my resume (Resume Related Questions)
+
+4. What observability tools have you used in your current or past projects?
+
+5. Can you explain the Kubernetes architecture?
+
+6. What is the role of worker nodes in a Kubernetes cluster?
+
+7. A pod is stuck in CrashLoopBackOff. What command would you use to debug it? What could be the reasons for this error?
+
+8. What are DaemonSets in Kubernetes?
+
+9. How are IP addresses assigned to pods?
+
+10. Which control plane component handles pod scheduling and node lifecycle?
+
+11. What is CNI (Container Network Interface) in Kubernetes?
+
+12. In Python, if num = "1", what happens when you run print(num + 1)?
+ And what if you try int("1" + 1)?
+
+13. How do you verify if a Kubernetes Job ran successfully? 
+
+14. Can you walk me through how you performed root cause analysis during a production incident?

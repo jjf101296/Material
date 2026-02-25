@@ -1,0 +1,5 @@
+Log Monitoring ----Splunk - Keyword 
+Log- Event/Entry
+Tracking and security purpose 
+Types of Monitoring: App log, Server, Network,log
+Retention Period: 30/90 Days

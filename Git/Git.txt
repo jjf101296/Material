@@ -1,0 +1,28 @@
+Working directory-staging area-local repo-remote
+git init #crearte a local repo
+git status -s #short status
+git add. # to stage area
+git reset # remove the file from staging area
+git config --global user.name "john"
+got config --global user.email "jjf.com"
+git commit -m "message" # file moved to local repo
+git remote add origin
+git push -u origin master
+git branch dev # create new dev branch
+git checkout dev #switch the user to dev branch
+----------------------
+Fastforward Merge
+push
+pull = fetch and merge
+merge
+re base
+clone
+fetch
+Git reset HEAD `3
+chery-pick
+revert
+git reflog
+stash
+git init --bare repo Will be create a remote server .get files (head, hooks, branch, config, objects)
+git ignore
+git commit --amend

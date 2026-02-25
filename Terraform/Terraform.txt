@@ -1,0 +1,24 @@
+
+
+
+tfState file is a memory to terraform-- Jason
+Terraform is a CloudAcoustic && CloudFormation is a AWS Specific
+
+
+# Install Terraform Ubuntu
+curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor | \
+  sudo tee /usr/share/keyrings/hashicorp.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/hashicorp.gpg] \
+  https://apt.releases.hashicorp.com $(lsb_release -cs) main" | \
+  sudo tee /etc/apt/sources.list.d/hashicorp.list >/dev/null
+
+# Install Terraform Linux
+sudo apt update && sudo apt install -y terraform
+
+sudo yum install -y yum-utils
+
+sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+
+sudo yum -y install terraform
+
+

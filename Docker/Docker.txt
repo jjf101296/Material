@@ -1,0 +1,52 @@
+DOCKER Architecture: CREATE===>START===>RUN===>PAUSED
+Container (1 week short lived) => Ephemeral 
+Network: Bridge, Host. Null
+-------
+VOLUMES
+-------
+any path to Volumes: docker run -itd --name "webserver" -p "9000:80" -v "/opt/aaa:/usr/local/apache2/htdocs" johnfrancis1012/newimage:v1
+/var/lib/docker	   : docker run -itd -p "90005:80" --mount source=my-vol,target=/usr/local/apache2/htdocs johnfrancis1012/newimage:v1
+Volume, blind Mount Temp Mount - store the data outside the container for security or performance reason delete the file when contrainer is deleted.
+
+I - Interactive mode
+T - Terminal
+D - Detach (Run background mode)
+
+ENTRYPOINT: Initialise command (eg: start httpd)
+
+cat /etc/os-release 						---- Version
+docker ps -a 							---- view the container
+docker rm -f (contaniner id)					---  delete the container
+docker rmi image id 						---- delete the image
+ls -lrt 							---- list of 
+ls -lh
+ls -la
+docker top (container id) 					---- container information
+docker inspect (container id)					---- Ip address, path, port
+docker inspect (image id)
+docker stats 							---- CPU
+Top 								---  file manager
+apt-get update
+apt install vim 						---- inside container
+apt install wget 						---- inside container
+scp 								---- file transfer with linux
+
+----
+Install docker
+-----
+sudo -i
+apt update
+apt upgrade
+apt install docker.io 							# install docker
+---
+docker images 								# check docker images
+docker pull httpd 							# download httpd
+docker pull Jenkins 							# download httpd
+docker run -itd --name "webserver" -p "9000:80" httpd
+docker run -itd --name "myjenkins" -p "9001:8080" Jenkins/Jenkins
+docker exec -it (container id) /bin/bash             			# enter into container
+docker commit (container id) (image name):(tag eg v1) 			# create a own image
+docker save -o .(current direc)/(new name).tar image name:(tag eg v1) 	# without internet zip
+docker load -i filename.tar 						# unzip
+docker tag image name:tag johnfrancis1012/newimage: v1 
+docker push johnfrancis1012/newimage:v1 ----- with internet 

@@ -1,0 +1,4 @@
+Performance management tool - APM
+MTTR- Mean time to resolution - Finding out and giving solution - Permanent Fix
+Risk of Outage (Maintenance) - Functionality / Upgrade /Chance
+Analysis - Data & Metrics

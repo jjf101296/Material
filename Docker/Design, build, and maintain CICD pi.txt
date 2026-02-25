@@ -1,0 +1,13 @@
+Design, build, and maintain CI/CD pipelines across multiple environments- Jenkins and Gitlab
+Manage infrastructure using Infrastructure as Code (IAC) tools - Terraform / Cloud Formation
+Monitor systems, troubleshoot issues, and participate in on-call rotations- Cloud Watch, Prometheus 
+Docker, Kubernetes, Jenkins, Ansible or similar tools.
+Python and Bash.
+
+Summary Table
+Tool	Version	Release Date
+Jenkins (LTS)	2.516.2	August 20, 2025
+Terraform	1.13.1	August 27, 2025
+Kubernetes	1.34.0	August 27, 2025
+GitHub CLI (gh)	2.78.0	August 21, 2025
+Helm	3.18.4	(Recent release)

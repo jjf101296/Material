@@ -1,0 +1,10 @@
+ansible all -I slave.text -m ping # connect all slaves to master
+
+Install - present
+uninstall - absent
+start - started
+stop - stopped
+restart - restarted
+-b => Become sudo user
+
+ansible all -I slaves.text -m yum -a "name=httpd state=present"
